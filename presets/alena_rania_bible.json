@@ -1,0 +1,65 @@
+{
+  "project_name": "Alena & Rania 3D Football Show",
+  "creator_alias": "qidamz",
+  "video_rules": {
+    "target_duration_sec": 75,
+    "min_duration_sec": 60,
+    "max_duration_sec": 120,
+    "scene_count_range": [6, 8],
+    "words_per_minute_id": 135,
+    "pause_between_scenes_sec": 0.4,
+    "visual_style": "Pixar-style 3D stylized animation, warm rim light, soft depth of field, no flat 2D shapes"
+  },
+  "characters": {
+    "CHAR_ALENA": {
+      "name": "Alena",
+      "role": "Host Utama Info Bola",
+      "age_tier": "Child",
+      "skin_tone": "Warm light-medium tan",
+      "hair": "Black hair tied neatly with a small red-and-white bow",
+      "outfit": "Arsenal red-and-white football jersey with sporty shorts",
+      "reference_asset_path": "assets/characters/alena_master.png",
+      "anchor_prompt": "Pixar-style 3D animated young Indonesian girl named Alena, warm light-medium tan skin, big expressive dark eyes, cute chubby cheeks, bright friendly smile, dark hair tied neatly with a small red-and-white bow, wearing an Arsenal red-and-white football jersey and sporty shorts, soft warm rim lighting, subtle subsurface skin scattering, clean 3D depth of field, consistent character design.",
+      "vo_profile": {
+        "style": "Cute young girl voice, energetic, clear articulation, smart and enthusiastic football host",
+        "tone": "Ramah, percaya diri, informatif"
+      }
+    },
+    "CHAR_RANIA": {
+      "name": "Rania",
+      "role": "Adik / Co-Host Reaksi & Penanya",
+      "age_tier": "Toddler",
+      "skin_tone": "Warm light-medium tan",
+      "hair": "Short dark hair with small matching accent",
+      "outfit": "Matching mini Arsenal red-and-white football kit",
+      "reference_asset_path": "assets/characters/rania_master.png",
+      "anchor_prompt": "Pixar-style 3D animated cute toddler girl named Rania, Alena's younger sister, warm light-medium tan skin, large curious dark eyes, round rosy cheeks, sweet joyful expression, short dark hair, wearing a matching mini Arsenal red-and-white football kit, soft warm Pixar lighting, consistent character design in the same 3D world.",
+      "vo_profile": {
+        "style": "Cute little sister voice, curious, playful, expressive reactions",
+        "tone": "Ceria, polos, antusias"
+      }
+    }
+  },
+  "divisions": [
+    {
+      "id": "DIV_01",
+      "name": "Divisi Materi",
+      "goal": "Merangkum topik sepak bola (UCL, Piala Dunia, berita/transfer) menjadi 3 fakta inti + 1 closing takeaway."
+    },
+    {
+      "id": "DIV_02",
+      "name": "Divisi Naskah & Storyboard",
+      "goal": "Menyusun dialog Alena & Rania (160-260 kata) dan memecahnya menjadi 6-8 adegan berdurasi 8-18 detik."
+    },
+    {
+      "id": "DIV_03",
+      "name": "Divisi Aset Karakter & VO",
+      "goal": "Mengunci referensi gambar 3D Alena & Rania serta menghasilkan audio VO sesuai karakter per scene."
+    },
+    {
+      "id": "DIV_04",
+      "name": "Divisi Editor & Rendering",
+      "goal": "Menyinkronkan durasi VO, overlay/kartu info bola, transisi, dan render video final 60-120 detik."
+    }
+  ]
+}
