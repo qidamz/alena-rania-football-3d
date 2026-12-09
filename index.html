@@ -3,59 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alena & Rania 3D Football Studio</title>
+  <title>Alena & Rania 3D Football Studio — Motion & Video Engine</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #090d16;
+      --card: #131b2e;
+      --card-2: #0c1220;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #dc2626;
-      --border: #334155;
+      --accent: #ef4444;
+      --accent-2: #2563eb;
+      --border: #24324d;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #17223b 0%, var(--bg) 60%);
       color: var(--text);
-      padding: 20px;
+      padding: 18px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.92rem; }
+    .container { max-width: 1020px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; line-height: 1.45; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
     }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     input, select, button {
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       font-size: 0.9rem;
     }
-    input, select { background: #0f172a; color: var(--text); flex: 1; min-width: 200px; }
+    input, select {
+      background: var(--card-2);
+      color: var(--text);
+      flex: 1;
+      min-width: 190px;
+    }
     button {
       background: var(--accent);
       color: #fff;
       border: none;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    button.secondary { background: #334155; }
+    button:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: #26344f; border: 1px solid var(--border); }
+    button.blue { background: var(--accent-2); }
+    .stage-wrap {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #070c18;
+    }
+    .stage-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
     .chars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .char-card {
-      background: #0f172a;
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
     }
     .scene-card {
-      background: #0f172a;
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
@@ -64,7 +98,8 @@
     .meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 6px; }
     .vo { margin: 8px 0; line-height: 1.5; }
     pre {
-      background: #020617;
+      background: #030712;
+      border: 1px solid #1a253b;
       padding: 10px;
       border-radius: 8px;
       overflow-x: auto;
@@ -74,18 +109,22 @@
     }
     .badge {
       display: inline-block;
-      background: #334155;
-      padding: 2px 8px;
+      background: #24324d;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.75rem;
       margin-right: 6px;
     }
+    .download-box { margin-top: 10px; font-size: 0.88rem; }
+    a.dl-link { color: #60a5fa; font-weight: 600; text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>Alena & Rania 3D Football Studio</h1>
-    <p class="sub">Workspace kontrol materi, karakter 3D, storyboard, dan prompt adegan (60–120 detik)</p>
+    <p class="sub">
+      Kontrol episode, karakter 3D, storyboard, motion preview/render di browser, serta ekspor timeline untuk <strong>Remotion + FFmpeg</strong>.
+    </p>
 
     <div class="panel">
       <div class="row">
@@ -98,6 +137,33 @@
         <button id="btnGenerate">Generate Storyboard</button>
       </div>
       <p id="statusText" class="sub" style="margin:10px 0 0;">Status: Siap memuat data dari Google Apps Script.</p>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.1rem;">Motion Stage & Video Generator</h2>
+        <span id="stageClock" class="badge">Scene: - | 0.0s</span>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="motionCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="stage-controls">
+        <div class="row">
+          <button id="btnPreviewMotion" class="blue">▶ Preview Motion + VO</button>
+          <button id="btnRenderVideo">🎬 Generate & Unduh Video</button>
+          <button id="btnStopStage" class="secondary">⏹ Stop</button>
+        </div>
+        <div class="row">
+          <label style="font-size:0.84rem; color:#94a3b8;">
+            <input type="checkbox" id="chkVoice" checked /> Suara VO (TTS)
+          </label>
+          <button id="btnCopyRemotion" class="secondary">Salin JSON Remotion</button>
+          <button id="btnCopyFfmpeg" class="secondary">Salin Script FFmpeg</button>
+        </div>
+      </div>
+      <div id="downloadArea" class="download-box"></div>
     </div>
 
     <div class="panel">
@@ -116,5 +182,4 @@
 
   <script src="./app.js"></script>
 </body>
-  </html>
-
+</html>
