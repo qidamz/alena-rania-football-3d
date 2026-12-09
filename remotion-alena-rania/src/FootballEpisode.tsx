@@ -164,4 +164,3 @@ export const FootballEpisode: React.FC<EpisodeProps> = ({
     </AbsoluteFill>
   );
 };
-        
